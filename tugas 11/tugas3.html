@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tugas 3 – jQuery FAQ Interaktif</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .faq-box {
+            background: white;
+            padding: 20px;
+            width: 550px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .question {
+            padding: 12px;
+            margin-bottom: 5px;
+            background: #eaeaea;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .answer {
+            display: none;
+            background: #eef5ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="faq-box">
+        <h2>FAQ Interaktif (jQuery)</h2>
+
+        <div class="question">Apa itu HTML?</div>
+        <div class="answer">HTML adalah bahasa markup standar yang digunakan untuk menyusun dan menampilkan halaman web. Dengan HTML, kita bisa menentukan struktur konten seperti judul, paragraf, gambar, tabel, dan tautan sehingga browser dapat menampilkan informasi sesuai instruksi.</div>
+
+        <div class="question">Apa itu CSS?</div>
+        <div class="answer">untuk mengatur tampilan dan gaya halaman web. Dengan CSS, elemen-elemen HTML dapat diberi warna, ukuran font, tata letak, jarak, serta dibuat responsif agar sesuai di berbagai perangkat.</div>
+
+        <div class="question">Apa itu JavaScript?</div>
+        <div class="answer">JavaScript adalah bahasa pemrograman yang membuat web menjadi interaktif.</div>
+
+        <div class="question">Apa itu jQuery?</div>
+        <div class="answer">jjQuery adalah sebuah library JavaScript yang dibuat untuk mempermudah pengembangan web dengan sintaks yang lebih singkat dan mudah dipahami</div>
+
+        <div class="question">Apa itu DOM?</div>
+        <div class="answer"> representasi terstruktur dari halaman web dalam bentuk pohon yang memungkinkan program seperti JavaScript berinteraksi dengan elemen HTML dan CSS</div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Klik untuk toggle jawaban
+            $(".question").click(function() {
+                $(this).next(".answer").toggle();
+            });
+
+            // Hover efek warna
+            $(".question").hover(
+                function() { // masuk
+                    $(this).css("background", "#cfe2ff");
+                },
+                function() { // keluar
+                    $(this).css("background", "#eaeaea");
+                }
+            );
+        });
+    </script>
+</body>
+</html>
